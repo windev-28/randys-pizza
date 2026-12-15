@@ -1,9 +1,13 @@
 // ============================================================
-//  script.js — Randy's Pizza Artesanal
-//  3 funcionalidades: 1) Botón volver arriba
-//                     2) Validación del formulario
-//                     3) Animación de tarjetas al hacer scroll
+// script.js: Randy's Pizza Artesanal
+// Funcionalidades:
+// 1. Botón volver arriba
+// 2. Validación del formulario
+// 3. Animación de tarjetas al hacer scroll
 // ============================================================
+
+// Indica que JavaScript está activo antes de iniciar animaciones dependientes de él.
+document.documentElement.classList.add("js");
 
 
 // ─────────────────────────────────────────────
@@ -51,7 +55,7 @@ window.addEventListener("scroll", function () {
 // Cuando el usuario haga clic en el botón, volvemos al inicio suavemente
 botonArriba.addEventListener("click", function () {
   window.scrollTo({
-    top: 0,          // posición destino: la cima de la página
+    top: 0,           // posición destino: la cima de la página
     behavior: "smooth" // el movimiento es suave, no brusco
   });
 });
@@ -60,26 +64,23 @@ botonArriba.addEventListener("click", function () {
 // ─────────────────────────────────────────────
 // 2. VALIDACIÓN DEL FORMULARIO
 // ─────────────────────────────────────────────
-// En lugar de enviar el correo (que con mailto: no siempre funciona),
-// mostramos un mensaje de confirmación al usuario.
+// Enviamos los datos a Formspree y mostramos el resultado al usuario.
 
 // querySelector busca el primer elemento que coincida con el selector CSS
 const formulario = document.querySelector("#comentarios form");
 
 formulario.addEventListener("submit", async function (evento) {
-  
- 
-  // evento.preventDefault() CANCELA el comportamiento por defecto del formulario
-  // (que sería abrir el cliente de correo). Así tomamos el control con JS.
+  // evento.preventDefault() cancela el envío predeterminado.
+  // Así el formulario usa el endpoint de Formspree configurado en JavaScript.
   evento.preventDefault();
 
   // Obtenemos los valores que escribió el usuario
-  const contacto = document.getElementById("contacto").value.trim(); // .trim() elimina espacios extra
-  const mensaje  = document.getElementById("mensaje").value.trim();
+  const contacto = document.getElementById("contacto").value.trim(); // Elimina espacios extra
+  const mensaje = document.getElementById("mensaje").value.trim();
 
   // Validación simple: verificamos que los campos no estén vacíos
   if (contacto === "" || mensaje === "") {
-    mostrarMensaje("⚠️ Por favor llena todos los campos.", "error");
+    mostrarMensaje("⚠️ Por favor, llena todos los campos.", "error");
     return; // "return" detiene la ejecución aquí, no sigue adelante
   }
 
@@ -87,21 +88,19 @@ formulario.addEventListener("submit", async function (evento) {
   const respuesta = await fetch("https://formspree.io/f/mreojkev", {
     method: "post",
     body: new FormData(formulario),
-    headers: {Accept: "application/json"}
+    headers: { Accept: "application/json" }
   });
 
   if (respuesta.ok) {
-  
-  
-  mostrarMensaje("✅ ¡Gracias por tu comentario! Te contactaremos pronto 🍕", "exito");
-  formulario.reset(); // limpia todos los campos del formulario
-    } else { 
-      mostrarMensaje(" Hubo un error al enviar. Intenta de nuevo.", "error");
-       }
+    mostrarMensaje("✅ Gracias por tu comentario. Te contactaremos pronto.", "exito");
+    formulario.reset(); // Limpia todos los campos del formulario
+  } else {
+    mostrarMensaje("Hubo un error al enviar. Intenta de nuevo.", "error");
+  }
 });
 
-// Esta es una FUNCIÓN — un bloque de código reutilizable que puedes llamar
-// desde cualquier parte. Recibe dos parámetros: el texto y el tipo de mensaje.
+// Esta es una función: un bloque de código reutilizable que puedes llamar
+// desde cualquier parte. Recibe el texto y el tipo de mensaje.
 function mostrarMensaje(texto, tipo) {
   // Verificamos si ya existe un mensaje previo para no duplicarlo
   const mensajeAnterior = document.getElementById("mensaje-form");
@@ -112,7 +111,7 @@ function mostrarMensaje(texto, tipo) {
   parrafo.id = "mensaje-form";
   parrafo.textContent = texto;
 
-  // Cambiamos el color según si es error o éxito
+  // Cambiamos el color según el tipo de mensaje
   parrafo.style.cssText = `
     text-align: center;
     font-size: 1rem;
@@ -126,7 +125,7 @@ function mostrarMensaje(texto, tipo) {
   // Insertamos el mensaje después del formulario
   formulario.insertAdjacentElement("afterend", parrafo);
 
-  // Después de 4 segundos (4000 milisegundos) el mensaje desaparece solo
+  // Después de 4 segundos, el mensaje desaparece automáticamente
   setTimeout(function () {
     parrafo.remove();
   }, 4000);
@@ -139,33 +138,32 @@ function mostrarMensaje(texto, tipo) {
 // Las tarjetas del menú aparecen con una animación suave
 // cuando el usuario llega a esa sección.
 
-// querySelectorAll devuelve TODAS las tarjetas (una lista, no solo la primera)
+// querySelectorAll devuelve todas las tarjetas
 const tarjetas = document.querySelectorAll(".card");
 
-// Primero ocultamos todas las tarjetas con CSS inline
+// Ocultamos las tarjetas solo porque JavaScript ya está activo.
 tarjetas.forEach(function (tarjeta) {
-  tarjeta.style.opacity    = "0";
-  tarjeta.style.transform  = "translateY(30px)";
+  tarjeta.style.opacity = "0";
+  tarjeta.style.transform = "translateY(30px)";
   tarjeta.style.transition = "opacity 0.5s ease, transform 0.5s ease";
 });
 
-// IntersectionObserver es una herramienta moderna del navegador
-// que detecta cuando un elemento entra en la pantalla
+// IntersectionObserver detecta cuando un elemento entra en la pantalla
 const observador = new IntersectionObserver(function (entradas) {
   entradas.forEach(function (entrada) {
     if (entrada.isIntersecting) {
       // El elemento ya es visible: lo mostramos
-      entrada.target.style.opacity   = "1";
+      entrada.target.style.opacity = "1";
       entrada.target.style.transform = "translateY(0)";
       // Dejamos de observarlo para que la animación solo ocurra una vez
       observador.unobserve(entrada.target);
     }
   });
 }, {
-  threshold: 0.1 // se activa cuando el 10% del elemento es visible
+  threshold: 0.1 // Se activa cuando el 10% del elemento es visible
 });
 
-// Le decimos al observador que vigile cada tarjeta
+// Le decimos al observador que vigile las tarjetas
 tarjetas.forEach(function (tarjeta) {
   observador.observe(tarjeta);
 });

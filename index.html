@@ -1,37 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Randy's Pizza Artesanal</title>
-    <link rel="stylesheet" href="style.css">
+    <meta name="description" content="Pizzas artesanales, hamburguesas, boneless, alitas y combos hechos con ingredientes frescos en San Luis Potosí.">
+    <title>Randy's Pizza Artesanal | Pizzas, hamburguesas y combos en San Luis Potosí</title>
+    <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body id="top">
 
-    <header>
-        <h1>¡ Randy's Pizza Artesanal !</h1>
-    
-    <div class="marquee-container">
-        <div class="marquee-content">
-           <span class="icon">🍕 -Bienvenido a Randy's Pizza- 🍕</span>
-           <span class="icon">🍔 ¡hamburguesas deliciosas con bollo artesanal! 🍔</span>
-           <span class="icon">🥤 | variedad de refrescos |</span>
-           <span class="icon">🔥 -- boneless y alitas -- gran variedad de salsas 🔥</span>
-           <span class="icon">😋  | todo delicioso | 😋</span>
+    <nav class="sticky-menu" aria-label="Categorías del menú">
+        <a href="pizzas/index.html">Pizzas</a>
+        <a href="hamburguesas/index.html">Hamburguesas</a>
+        <a href="boneless-y-alitas/index.html">Boneless y alitas</a>
+        <a href="papas-fritas/index.html">Papas fritas</a>
+        <a href="combos-y-promos/index.html">Combos y promos</a>
+        <a class="sticky-menu-wa" href="https://wa.me/524441202992?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener">WhatsApp</a>
+    </nav>
 
-           <span class="icon">🍕 -Bienvenido a Randy's Pizza- 🍕</span>
-           <span class="icon">🍔 ¡hamburguesas deliciosas con bollo artesanal! 🍔</span>
-           <span class="icon">🥤 | variedad de refrescos |</span>
-           <span class="icon">🔥 -- boneless y alitas -- gran variedad de salsas 🔥</span>
-           <span class="icon">😋  | todo delicioso | 😋</span>
+    <header class="site-hero">
+      <div class="hero-main">
+        <div class="hero-copy">
+          <h1>Randy's Pizza Artesanal</h1>
+                <p class="hero-offer">Pizzas artesanales, hamburguesas, boneless, alitas, papas fritas y combos.</p>
+          <div class="hero-actions">
+            <a class="hero-button" href="#menu">Ver menú</a>
+                    <a class="hero-button-order" href="https://wa.me/524441202992?text=Hola%2C%20quiero%20hacer%20un%20pedido%20%F0%9F%8D%95" target="_blank" rel="noopener">Pedir por WhatsApp</a>
           </div>
         </div>
-
-    <div class="contenedor">
-        <img src="fotos/logo.png" alt="logo" class="logo">
-    </div>
-    <p>🍕 PIZZAS REALMENTE HECHAS CON MADRE 🍕</p>
-     <div class="marquee-fotos">
+        <div class="contenedor">
+          <img src="fotos/logo.png" alt="Randy's Pizza Artesanal" class="logo">
+        </div>
+      </div>
+      <p class="hero-tagline">🍕 PIZZAS REALMENTE HECHAS CON MADRE 🍕</p>
+    <div class="marquee-fotos" role="region" aria-label="Fotos de productos" tabindex="0">
   <div class="marquee-fotos-content">
     <img src="fotos/Pepperoni-Pizza.png" alt="pizza">
     <img src="fotos/chabe.jpeg" alt="hamburguesa">
@@ -51,27 +53,27 @@
         <h2>Menu</h2>
         <div class="grid">
             <div class="card">
-                <a href="pizzas/index.html">🍕pizzas</a>
+              <a href="pizzas/index.html"><img src="fotos/Pepperoni-Pizza.png" alt="Pizza de pepperoni" width="1000" height="981" loading="lazy">pizzas</a>
                 <p>hechas con masa madre, salsa de tomate, queso premium.</p>
             </div>
             <div class="card">
-                <a href="hamburguesas/index.html">🍔Hamburguesas</a>
+              <a href="hamburguesas/index.html"><img src="fotos/chabe.jpeg" alt="Hamburguesas con pan artesanal" width="1280" height="960" loading="lazy">Hamburguesas</a>
                 <p>jugosas, caseras servidas en pan artesanal</p>
             </div>
             <div class="card">
-                <a href="boneless-y-alitas/index.html">🔥boneless y alitas</a>
+              <a href="boneless-y-alitas/index.html"><img src="fotos/boneless_mango.jpeg" alt="Boneless bañados en salsa con verduras y papas" width="960" height="1280" loading="lazy">boneless y alitas</a>
                 <p>crocantes, bañadas en tu salsa favorita</p>
             </div>
             <div class="card">
-                <a href="papas-fritas/index.html">🍟papas fritas</a>
+              <a href="papas-fritas/index.html"><img src="fotos/papis.jpeg" alt="Papas fritas preparadas con queso y tocino" width="1280" height="960" loading="lazy">papas fritas</a>
                 <p>variedad de presentaciones, deliciosas</p>
             </div>
             <div class="card">
-                <a href="combos-y-promos/index.html">🎉combos y promos</a>
+              <a href="combos-y-promos/index.html"><img src="fotos/combo_bon.jpeg" alt="Combo de boneless y papas" width="960" height="1280" loading="lazy">combos y promos</a>
                 <p>siguenos en nuestras redes sociales</p>
             </div>
             <div class="card">
-                <a href="Randys-picks/index.html">😋Randy's-picks</a>
+              <a href="randys-picks/index.html"><img src="fotos/randys.jpeg" alt="Pizza de Randy's Picks en su caja" width="1099" height="1280" loading="lazy">Randy's-picks</a>
                 <p>selecciones especiales</p>
             </div>
 
@@ -85,7 +87,7 @@
     <section id="comentarios">
   <h2>📩 Déjanos tu comentario</h2>
 
-  <form action="mailto:tucorreo@gmail.com" method="post" enctype="text/plain">
+  <form method="post">
     
     <label for="contacto">Correo o celular</label>
     <input 
@@ -113,14 +115,14 @@
   <div class="grid-videos">
 
     <div class="video-card">
-      <video controls muted playsinline>
+      <video controls muted playsinline preload="metadata" poster="fotos/Pepperoni-Pizza.png">
         <source src="videos/video1.mp4" type="video/mp4">
       </video>
       <p>🍕 Pizza recién salida del horno</p>
     </div>
 
     <div class="video-card">
-      <video controls muted playsinline>
+      <video controls muted playsinline preload="metadata" poster="fotos/chabe.jpeg">
         <source src="videos/video2.mp4" type="video/mp4">
       </video>
       <p>🍔 Hamburguesa artesanal</p>
@@ -131,25 +133,25 @@
 
 
  <footer id="contacto">
-    <p>📍 San Luis Potosí, SLP | 📞 <a href="tel:4441202992" style="color:white">444-120-29-92</a></p>
+    <p>📍 San Luis Potosí, SLP | 📞 <a href="tel:4441202992">444-120-29-92</a></p>
 
     <div class="social-links">
         <a href="https://instagram.com/randys_pizza22?igsh=MXZkdTh60XFlanplNw==" target="_blank" rel="noopener" class="instagram">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="2" width="20" height="20" rx="5" ry="5"/>
                 <circle cx="12" cy="12" r="4"/>
-                <circle cx="17.5" cy="6.5" r="1" fill="#fff" stroke="none"/>
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>
             </svg>
             Instagram
         </a>
         <a href="https://facebook.com/100071772615619/?locale=es_LA" target="_blank" rel="noopener" class="facebook">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
             </svg>
             Facebook
         </a>
         <a href="https://tiktok.com/@randyspizzaslp" target="_blank" rel="noopener" class="tiktok">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+            <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.17 8.17 0 0 0 4.78 1.52V6.76a4.85 4.85 0 0 1-1.01-.07z"/>
             </svg>
             TikTok
@@ -164,7 +166,7 @@
    class="whatsapp-float"
    target="_blank"
    rel="noopener">
-    <svg width="20" height="20" viewBox="0 0 24 24" fill="#fff">
+    <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
         <path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.975-1.407A9.955 9.955 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18a7.946 7.946 0 0 1-4.07-1.117l-.29-.173-3.005.849.852-3.114-.189-.302A7.944 7.944 0 0 1 4 12c0-4.411 3.589-8 8-8s8 3.589 8 8-3.589 8-8 8z"/>
     </svg>
