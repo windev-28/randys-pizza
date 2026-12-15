@@ -113,7 +113,7 @@
 /* BASE */
 html, body {
     margin: 0;
-    height: 100%;
+    min-height: 100vh;
     background: linear-gradient(to bottom, var(--color-background-gold), var(--color-background-orange), var(--color-background-burnt));
     background-attachment: fixed;
     scroll-behavior: smooth;
