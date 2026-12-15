@@ -21,7 +21,7 @@
     <header>
         <h1>¡ Randy's Pizza Artesanal !</h1>
     
-    <div class="marquee-container">
+    <div class="marquee-container" role="region" aria-label="Anuncios de productos" tabindex="0">
         <div class="marquee-content">
            <span class="icon">🍕 -Bienvenido a Randy's Pizza- 🍕</span>
            <span class="icon">🍔 ¡hamburguesas deliciosas con bollo artesanal! 🍔</span>
@@ -41,7 +41,7 @@
         <img src="fotos/logo.png" alt="logo" class="logo">
     </div>
     <p>🍕 PIZZAS REALMENTE HECHAS CON MADRE 🍕</p>
-     <div class="marquee-fotos">
+    <div class="marquee-fotos" role="region" aria-label="Fotos de productos" tabindex="0">
   <div class="marquee-fotos-content">
     <img src="fotos/Pepperoni-Pizza.png" alt="pizza">
     <img src="fotos/chabe.jpeg" alt="hamburguesa">
@@ -123,14 +123,14 @@
   <div class="grid-videos">
 
     <div class="video-card">
-      <video controls muted playsinline>
+      <video controls muted playsinline preload="metadata" poster="fotos/Pepperoni-Pizza.png">
         <source src="videos/video1.mp4" type="video/mp4">
       </video>
       <p>🍕 Pizza recién salida del horno</p>
     </div>
 
     <div class="video-card">
-      <video controls muted playsinline>
+      <video controls muted playsinline preload="metadata" poster="fotos/chabe.jpeg">
         <source src="videos/video2.mp4" type="video/mp4">
       </video>
       <p>🍔 Hamburguesa artesanal</p>

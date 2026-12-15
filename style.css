@@ -39,6 +39,12 @@ html, body {
         0 0 20px #ff3b3b,
         0 0 40px #ff0000;
 }
+.marquee-container:hover .marquee-content,
+.marquee-container:focus .marquee-content,
+.marquee-fotos:hover .marquee-fotos-content,
+.marquee-fotos:focus .marquee-fotos-content {
+    animation-play-state: paused;
+}
 @keyframes scroll {
     from { transform: translateX(0); }
     to   { transform: translateX(-50%); }
@@ -357,4 +363,28 @@ footer p {
     #hero p  { font-size: 1rem; }
     footer   { padding: 1rem; font-size: 0.85rem; }
     footer p { font-size: 0.85rem; word-break: break-word; }
+}
+
+/* ACCESIBILIDAD: FOCO Y MOVIMIENTO */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+video:focus-visible,
+.marquee-container:focus-visible,
+.marquee-fotos:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 5px #8b0000;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-container,
+    .marquee-fotos {
+        overflow-x: auto;
+    }
+    .marquee-content,
+    .marquee-fotos-content {
+        animation: none;
+    }
 }
