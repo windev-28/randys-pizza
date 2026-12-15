@@ -31,8 +31,9 @@ html, body {
     white-space: nowrap;
     animation: scroll 15s linear infinite;
     font-size: 30px;
-    color: #fff5cc;
+    color: #fffaf0;
     text-shadow:
+        0 1px 2px #4a0000,
         0 0 5px #fff5cc,
         0 0 10px #ffcc00,
         0 0 20px #ff3b3b,
@@ -77,12 +78,12 @@ header {
     font-size: 20px;
 }
 h1 {
-    font-size: 80px;
+    font-size: clamp(36px, 7vw, 64px);
     font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
 }
 p {
     text-align: center;
-    font-size: 60px;
+    font-size: clamp(16px, 2.2vw, 28px);
     font-family: 'Times New Roman', Times, serif;
 }
 .contenedor { text-align: center; }
@@ -96,7 +97,7 @@ p {
     text-align: center;
     font-size: 2rem;
     margin-top: 20px;
-    color: #fff;
+    color: #4a1900;
 }
 .grid {
     display: grid;
@@ -139,12 +140,12 @@ p {
     padding: 3rem 2rem;
 }
 #hero h2 {
-    color: #fff;
+    color: #4a1900;
     font-size: 5rem;
 }
 #hero p {
     font-size: 1.2rem;
-    color: #fff;
+    color: #4a1900;
 }
 
 /* COMENTARIOS */
@@ -203,7 +204,7 @@ p {
     text-align: center;
 }
 #videos h2 {
-    color: #fff;
+    color: #4a1900;
     font-size: 2rem;
     margin-bottom: 20px;
 }
@@ -284,7 +285,7 @@ footer p {
     gap: 8px;
     padding: 14px 22px;
     border-radius: 50px;
-    background: #25d366;
+    background: #176b35;
     color: #fff;
     font-size: 15px;
     font-weight: 700;
@@ -299,6 +300,53 @@ footer p {
 @keyframes pulse-wa {
     0%,  100% { box-shadow: 0 4px 18px rgba(37, 211, 102, 0.45); }
     50%        { box-shadow: 0 4px 30px rgba(37, 211, 102, 0.75); }
+}
+
+/* NAVEGACIÓN STICKY */
+.sticky-menu {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 8px;
+    height: 60px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    overflow-x: auto;
+    background: #7a0000;
+    border-bottom: 2px solid #ff3b3b;
+    box-shadow: 0 4px 12px rgba(74, 20, 0, 0.28);
+}
+.sticky-menu a {
+    flex: 0 0 auto;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 12px;
+    border: 1px solid #b91c1c;
+    border-radius: 22px;
+    background: #fff5cc;
+    color: #5a1a00;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+.sticky-menu a:focus-visible,
+.whatsapp-float:focus-visible {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+}
+.sticky-menu a:hover {
+    background: #fffaf0;
+}
+.sticky-menu .sticky-menu-wa {
+    background: #176b35;
+    border-color: #176b35;
+    color: #fff;
 }
 
 /* RESPONSIVE */
